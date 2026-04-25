@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CodeLearn — Interactive Web Tutorial</title>
+<link rel="stylesheet" href="lib/codemirror/codemirror.min.css">
+<link rel="stylesheet" href="lib/codemirror/theme/dracula.min.css">
+<script src="lib/codemirror/codemirror.min.js"></script>
+<script src="lib/codemirror/mode/xml/xml.min.js"></script>
+<script src="lib/codemirror/mode/javascript/javascript.min.js"></script>
+<script src="lib/codemirror/mode/css/css.min.js"></script>
+<script src="lib/codemirror/mode/htmlmixed/htmlmixed.min.js"></script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="top-bar">
+  <h1>⚡ CodeLearn</h1>
+  <div id="progress-wrap">
+    <div id="progress-label"><span id="prog-text">Slide 1 of 30</span><span id="prog-pct">0%</span></div>
+    <div id="progress-bar"><div id="progress-fill" style="width:0%"></div></div>
+  </div>
+  <div id="slide-info"></div>
+</div>
+
+<div id="main">
+  <div id="sidebar"></div>
+  <div id="content">
+    <div id="slide-header">
+      <div id="slide-title-row">
+        <span id="slide-title"></span>
+        <span id="slide-tag" class="tag"></span>
+      </div>
+      <div id="slide-instruction"></div>
+      <div class="hint" id="slide-hint"></div>
+    </div>
+    <div id="editor-preview">
+      <div id="editor-panel">
+        <div class="panel-tabs">
+          <button class="tab-btn active" id="tab-html" onclick="switchTab('html')">HTML</button>
+          <button class="tab-btn" id="tab-css" onclick="switchTab('css')">CSS</button>
+          <button class="tab-btn" id="tab-js" onclick="switchTab('js')">JS</button>
+        </div>
+        <div id="editor-area">
+          <div id="editor-html" class="cm-wrap"></div>
+          <div id="editor-css" class="cm-wrap" style="display:none"></div>
+          <div id="editor-js" class="cm-wrap" style="display:none"></div>
+        </div>
+      </div>
+      <div id="preview-panel">
+        <div id="preview-bar">
+          <span>Live Preview</span>
+          <button id="btn-run" onclick="runPreview()">▶ Run</button>
+        </div>
+        <iframe id="preview" allow="geolocation; camera; microphone; fullscreen; clipboard-read; clipboard-write; autoplay"></iframe>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="bottom-bar">
+  <button class="nav-btn" id="btn-prev" onclick="prevSlide()">← Prev</button>
+  <div style="display:flex;align-items:center;gap:12px;flex:1;justify-content:center">
+    <button id="btn-validate" onclick="validateSlide()">✓ Check My Code</button>
+    <div id="validate-status"></div>
+  </div>
+  <button class="nav-btn" id="btn-next" onclick="nextSlide()">Next →</button>
+</div>
+
+<div id="completion-modal">
+  <div class="modal-box">
+    <div style="font-size:52px;margin-bottom:12px">🎉</div>
+    <h2>Course Complete!</h2>
+    <p>You've mastered HTML, CSS, JavaScript, Web APIs, and built a full Todo App from scratch. Amazing work!</p>
+    <button onclick="restartCourse()">Start Over</button>
+  </div>
+</div>
+
+<script src="main.js" charset="UTF-8"></script>
+</body>
+</html>
